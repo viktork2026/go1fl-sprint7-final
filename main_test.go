@@ -112,7 +112,7 @@ func TestCafeSearch(t *testing.T) {
 			cafes = strings.Split(body, ",")
 		}
 
-		require.Equal(t, tc.wantCount, len(cafes))
+		assert.Len(t, cafes, tc.wantCount)
 
 		for _, cafe := range cafes {
 			contains := strings.Contains(strings.ToLower(cafe), strings.ToLower(tc.search))
